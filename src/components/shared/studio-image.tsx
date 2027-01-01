@@ -1,0 +1,54 @@
+'use client';
+
+import React from 'react';
+import Image from 'next/image';
+
+interface StudioImageProps {
+  src: string;
+  alt?: string;
+  className?: string;
+  priority?: boolean;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+export function StudioImage({
+  src,
+  alt = '',
+  className = '',
+  priority = false,
+  sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw',
+  loading,
+}: StudioImageProps) {
+  const isPriority = priority || loading === 'eager';
+  const isFixedBox =
+    /\b(h-\d+|w-\d+)\b/.test(className) &&
+    !className.includes('h-full') &&
+    !className.includes('w-full');
+
+  if (isFixedBox) {
+    return (
+      <span className={`relative inline-block shrink-0 overflow-hidden ${className}`}>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="128px"
+          priority={isPriority}
+          className="object-contain"
+        />
+      </span>
+    );
+  }
+
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      sizes={sizes}
+      priority={isPriority}
+      className={className}
+    />
+  );
+}
