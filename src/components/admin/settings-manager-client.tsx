@@ -112,7 +112,6 @@ export function SettingsManagerClient({
             : 'Website settings saved successfully.',
       });
       void triggerRevalidate();
-      router.refresh();
     }
 
     setSaving(false);

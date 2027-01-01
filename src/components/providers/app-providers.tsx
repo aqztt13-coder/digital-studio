@@ -1,5 +1,7 @@
 'use client';
 
+import { Suspense } from 'react';
+import { NavigationProgress } from '@/components/shared/navigation-progress';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { ThemeProvider } from 'next-themes';
 import { dictionaries, type Dictionary } from '@/lib/i18n/dictionaries';
@@ -51,7 +53,8 @@ export function AppProviders({
           toggleLang,
         }}
       >
-        {children}
+        <Suspense fallback={null}><NavigationProgress /></Suspense>
+      {children}
       </LanguageContext.Provider>
     </ThemeProvider>
   );

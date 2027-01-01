@@ -17,7 +17,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           {/* نبذة الاستوديو */}
           <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2.5 font-bold text-lg">
+            <Link prefetch={true} href="/" className="flex items-center gap-2.5 font-bold text-lg">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 text-white">
                 <Code2 className="h-5 w-5" />
               </span>
@@ -35,22 +35,22 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             </h3>
             <ul className="space-y-2.5 text-sm text-[var(--text-secondary)]">
               <li>
-                <Link href="/" className="hover:text-violet-600 dark:hover:text-violet-400">
+                <Link prefetch={true} href="/" className="hover:text-violet-600 dark:hover:text-violet-400">
                   {t.nav.home}
                 </Link>
               </li>
               <li>
-                <Link href="/projects" className="hover:text-violet-600 dark:hover:text-violet-400">
+                <Link prefetch={true} href="/projects" className="hover:text-violet-600 dark:hover:text-violet-400">
                   {t.nav.projects}
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-violet-600 dark:hover:text-violet-400">
+                <Link prefetch={true} href="/services" className="hover:text-violet-600 dark:hover:text-violet-400">
                   {t.nav.services}
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-violet-600 dark:hover:text-violet-400">
+                <Link prefetch={true} href="/contact" className="hover:text-violet-600 dark:hover:text-violet-400">
                   {t.nav.contact}
                 </Link>
               </li>
@@ -108,8 +108,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           <span>
             © {new Date().getFullYear()} {settings.studio_name}. {t.footer.rights}
           </span>
-          <Link
-            href="/admin"
+          <Link prefetch={true} href="/admin"
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-color)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-violet-500/40 hover:text-[var(--text-primary)]"
           >
             <Lock className="h-3.5 w-3.5" />

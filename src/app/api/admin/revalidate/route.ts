@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 
 export async function POST(request: Request) {
@@ -25,6 +25,11 @@ export async function POST(request: Request) {
 
     const body = await request.json().catch(() => ({}));
     const slug = typeof body?.slug === 'string' ? body.slug.trim() : '';
+
+    revalidateTag('studio-public', 'max');
+    revalidateTag('site-settings', 'max');
+    revalidateTag('projects', 'max');
+    revalidateTag('services', 'max');
 
     revalidatePath('/', 'layout');
     revalidatePath('/');

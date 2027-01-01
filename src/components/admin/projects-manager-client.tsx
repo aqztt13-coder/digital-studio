@@ -323,7 +323,6 @@ export function ProjectsManagerClient({
     setSaving(false);
     setModalOpen(false);
     void triggerRevalidate();
-      router.refresh();
   };
 
   const toggleFlag = async (
@@ -342,7 +341,6 @@ export function ProjectsManagerClient({
         prev.map((p) => (p.id === project.id ? { ...p, [field]: nextValue } : p))
       );
       void triggerRevalidate();
-      router.refresh();
     }
   };
 
@@ -360,7 +358,6 @@ export function ProjectsManagerClient({
       setProjects((prev) => prev.filter((p) => p.id !== deleteTarget.id));
       setDeleteTarget(null);
       void triggerRevalidate();
-      router.refresh();
     }
     setDeleting(false);
   };

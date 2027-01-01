@@ -185,7 +185,6 @@ export function ServicesManagerClient({
     setSaving(false);
     setModalOpen(false);
     void triggerRevalidate();
-      router.refresh();
   };
 
   const toggleActive = async (service: Service) => {
@@ -201,7 +200,6 @@ export function ServicesManagerClient({
         prev.map((s) => (s.id === service.id ? { ...s, is_active: nextVal } : s))
       );
       void triggerRevalidate();
-      router.refresh();
     }
   };
 
@@ -219,7 +217,6 @@ export function ServicesManagerClient({
       setServices((prev) => prev.filter((s) => s.id !== deleteTarget.id));
       setDeleteTarget(null);
       void triggerRevalidate();
-      router.refresh();
     }
     setDeleting(false);
   };
