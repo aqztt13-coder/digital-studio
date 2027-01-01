@@ -11,14 +11,14 @@ const loginSchema = z.object({
 export async function POST(request: Request) {
   try {
     const ip = getClientIp(request);
-    // بحد أقصى 5 محاولات كل 15 دقيقة لكل IP
-    const limit = checkRateLimit(`admin-login:${ip}`, 5, 15 * 60 * 1000);
+    const limit = await checkRateLimit(`admin-login:${ip}`, 5, 15 * 60 * 1000);
 
     if (!limit.allowed) {
       return NextResponse.json(
         {
-          error: `تم تجاوز الحد المسموح لمحاولات الدخول. حاول بعد ${Math.ceil(
-            limit.retryAfterSec / 60
+          error: `تم تجاوز الحد المسموح لمحاولات الدخول. حاول بعد ${Math.max(
+            1,
+            Math.ceil(limit.retryAfterSec / 60)
           )} دقيقة.`,
         },
         {
@@ -65,7 +65,16 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({ success: true }, { status: 200 });
+    const response = NextResponse.json({ success: true }, { status: 200 });
+    response.cookies.set('ds_admin_verified', data.user.id, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 3600,
+      path: '/admin',
+    });
+
+    return response;
   } catch {
     return NextResponse.json(
       { error: 'حدث خطأ غير متوقع أثناء التحقق.' },

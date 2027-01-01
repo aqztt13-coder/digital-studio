@@ -63,8 +63,7 @@ export function AdminLoginClient({ settings }: { settings: SiteSettings }) {
         return;
       }
 
-      router.push('/admin');
-      router.refresh();
+      router.replace('/admin');
     } catch {
       setError(
         lang === 'ar'
