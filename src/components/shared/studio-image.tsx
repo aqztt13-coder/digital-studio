@@ -27,8 +27,9 @@ export function StudioImage({
     !className.includes('w-full');
 
   if (isFixedBox) {
+    const safeBoxClass = className.replace(/\bw-auto\b/g, 'w-10');
     return (
-      <span className={`relative inline-block shrink-0 overflow-hidden ${className}`}>
+      <span className={`relative inline-block shrink-0 overflow-hidden ${safeBoxClass}`}>
         <Image
           src={src}
           alt={alt}
@@ -42,13 +43,15 @@ export function StudioImage({
   }
 
   return (
-    <Image
-      src={src}
-      alt={alt}
-      fill
-      sizes={sizes}
-      priority={isPriority}
-      className={className}
-    />
+    <span className="relative block h-full w-full overflow-hidden">
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        priority={isPriority}
+        className={className}
+      />
+    </span>
   );
 }
