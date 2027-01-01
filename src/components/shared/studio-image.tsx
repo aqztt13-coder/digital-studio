@@ -17,7 +17,7 @@ export function StudioImage({
   alt = '',
   className = '',
   priority = false,
-  sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw',
+  sizes = '(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1200px',
   loading,
 }: StudioImageProps) {
   const isPriority = priority || loading === 'eager';
@@ -34,7 +34,8 @@ export function StudioImage({
           src={src}
           alt={alt}
           fill
-          sizes="128px"
+          sizes="320px"
+          quality={95}
           priority={isPriority}
           className="object-contain"
         />
@@ -49,6 +50,7 @@ export function StudioImage({
         alt={alt}
         fill
         sizes={sizes}
+        quality={95}
         priority={isPriority}
         className={className}
       />
