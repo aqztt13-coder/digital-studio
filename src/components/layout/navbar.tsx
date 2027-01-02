@@ -35,7 +35,7 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
               className="h-8 w-8 rounded-lg object-contain"
             />
           ) : (
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 text-white shadow-sm">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 text-white shadow-sm">
               <Code2 className="h-5 w-5" />
             </span>
           )}
@@ -79,7 +79,7 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
           <button
             type="button"
             onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-color)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-color)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]"
             aria-label="Toggle theme"
           >
             {mounted ? (
@@ -124,7 +124,7 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-color)] text-[var(--text-primary)]"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-color)] text-[var(--text-primary)]"
             aria-label="Menu"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

@@ -34,3 +34,14 @@
     color: var(--text-primary);
   }
 }
+
+/* منع التكبير التلقائي وتمدد حقول الإدخال على الهواتف */
+@media (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+  textarea,
+  select {
+    font-size: 16px !important;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
